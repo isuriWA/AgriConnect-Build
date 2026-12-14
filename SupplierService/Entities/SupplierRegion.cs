@@ -1,6 +1,5 @@
 namespace SupplierService.Entities;
 
-/// <summary>One district a supplier delivers to. A supplier can have many.</summary>
 public class SupplierRegion
 {
     public int Id { get; set; }

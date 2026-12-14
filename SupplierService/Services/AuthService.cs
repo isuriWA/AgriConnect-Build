@@ -56,7 +56,7 @@ public class AuthService : IAuthService
         var email = dto.Email.Trim().ToLowerInvariant();
         var supplier = await _db.Suppliers.Include(s => s.Regions).FirstOrDefaultAsync(s => s.Email == email);
 
-        // Same message for "no such email" and "wrong password" so accounts can't be probed.
+        
         if (supplier is null || !BCrypt.Net.BCrypt.Verify(dto.Password, supplier.PasswordHash))
             throw new UnauthorizedAccessException("Invalid email or password.");
 

@@ -31,13 +31,11 @@ public class QuotationsController : ControllerBase
         return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
     }
 
-    /// <summary>Withdraw a quotation (only while it has not yet been forwarded to the officer).</summary>
-    [HttpPost("{id:int}/withdraw")]
+        [HttpPost("{id:int}/withdraw")]
     public async Task<ActionResult<QuotationResponseDto>> Withdraw(int id)
         => Ok(await _quotations.WithdrawAsync(User.GetSupplierId(), id));
 
-    /// <summary>Retry pushing a quotation to the officer after a failed attempt.</summary>
-    [HttpPost("{id:int}/resend")]
+        [HttpPost("{id:int}/resend")]
     public async Task<ActionResult<QuotationResponseDto>> Resend(int id)
         => Ok(await _quotations.ResendAsync(User.GetSupplierId(), id));
 }

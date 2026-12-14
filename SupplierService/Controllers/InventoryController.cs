@@ -34,13 +34,11 @@ public class InventoryController : ControllerBase
     public async Task<ActionResult<InventoryItemResponseDto>> Update(int id, UpdateInventoryItemDto dto)
         => Ok(await _inventory.UpdateAsync(User.GetSupplierId(), id, dto));
 
-    ///Add stock or remove stock
-    [HttpPost("{id:int}/adjust")]
+        [HttpPost("{id:int}/adjust")]
     public async Task<ActionResult<InventoryItemResponseDto>> Adjust(int id, StockAdjustmentDto dto)
         => Ok(await _inventory.AdjustStockAsync(User.GetSupplierId(), id, dto));
 
-    ///Stock history 
-    [HttpGet("{id:int}/movements")]
+        [HttpGet("{id:int}/movements")]
     public async Task<ActionResult<IReadOnlyList<StockMovementResponseDto>>> Movements(int id)
         => Ok(await _inventory.MovementsAsync(User.GetSupplierId(), id));
 }

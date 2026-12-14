@@ -1,12 +1,10 @@
 namespace SupplierService.Entities;
 
-/// <summary>Snapshot of a farmer's supply request pushed in by FarmerService.</summary>
 public class SupplyRequest
 {
     public int Id { get; set; }
 
-    /// <summary>Id of the request in FarmerService's database (no cross-DB foreign key).</summary>
-    public int SourceRequestId { get; set; }
+        public int SourceRequestId { get; set; }
     public string ReferenceNumber { get; set; } = string.Empty;
 
     public string FarmerName { get; set; } = string.Empty;

@@ -37,7 +37,7 @@ public class OfficerCallbackClient : IOfficerCallbackClient
                 return new CallbackResult(true, (int)response.StatusCode, null);
 
             var body = await response.Content.ReadAsStringAsync(ct);
-            // Officer says 409 "Quotation N has already been forwarded." -> the quote is already there, treat as success.
+            
             if ((int)response.StatusCode == 409 && body.Contains("already been forwarded", StringComparison.OrdinalIgnoreCase))
                 return new CallbackResult(true, 409, null);
 

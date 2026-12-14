@@ -22,8 +22,7 @@ public class OrdersController : ControllerBase
         _integration = integration;
     }
 
-    ///FarmerService: a confirmed order 
-    [HttpPost("incoming")]
+        [HttpPost("incoming")]
     [AllowAnonymous]
     [ServiceKeyAuth]
     public async Task<ActionResult<OrderResponseDto>> Incoming(FarmerOrderDto dto)
@@ -50,13 +49,11 @@ public class OrdersController : ControllerBase
     public async Task<ActionResult<OrderResponseDto>> Get(int id)
         => Ok(await _orders.GetAsync(User.GetSupplierId(), id));
 
-    ///Move the order forward
-    [HttpPut("{id:int}/status")]
+        [HttpPut("{id:int}/status")]
     public async Task<ActionResult<OrderResponseDto>> UpdateStatus(int id, UpdateDeliveryStatusDto dto)
         => Ok(await _orders.UpdateStatusAsync(User.GetSupplierId(), id, dto));
 
-    ///Cancel an undelivered order
-    [HttpPost("{id:int}/cancel")]
+        [HttpPost("{id:int}/cancel")]
     public async Task<ActionResult<OrderResponseDto>> Cancel(int id, CancelOrderDto dto)
         => Ok(await _orders.CancelAsync(User.GetSupplierId(), id, dto));
 

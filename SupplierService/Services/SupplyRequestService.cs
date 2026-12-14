@@ -42,8 +42,7 @@ public class SupplyRequestService : ISupplyRequestService
     private Task<List<string>> MyDistricts(int supplierId) =>
         _db.SupplierRegions.Where(r => r.SupplierId == supplierId).Select(r => r.District).ToListAsync();
 
-    /// <summary>RequestId -> my active quotation id (withdrawn/cancelled ones don't count).</summary>
-    private async Task<Dictionary<int, int>> MyQuotationMap(int supplierId, IEnumerable<int> requestIds)
+        private async Task<Dictionary<int, int>> MyQuotationMap(int supplierId, IEnumerable<int> requestIds)
     {
         var ids = requestIds.ToList();
         var rows = await _db.Quotations.AsNoTracking()

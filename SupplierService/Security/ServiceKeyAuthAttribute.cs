@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace SupplierService.Security;
 
-/// <summary>Protects server-to-server endpoints. Caller must send the shared key in the X-Api-Key header.</summary>
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class ServiceKeyAuthAttribute : Attribute, IAsyncAuthorizationFilter
 {

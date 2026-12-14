@@ -1,6 +1,5 @@
 namespace SupplierService.Entities;
 
-/// <summary>Audit trail of every stock change (restock, manual adjustment, order deduction/return).</summary>
 public class StockMovement
 {
     public int Id { get; set; }

@@ -10,8 +10,7 @@ public class Quotation
     public int SupplierId { get; set; }
     public Supplier? Supplier { get; set; }
 
-    /// <summary>Optional link to the stock item backing this quote.</summary>
-    public int? InventoryItemId { get; set; }
+        public int? InventoryItemId { get; set; }
     public InventoryItem? InventoryItem { get; set; }
 
     public decimal UnitPrice { get; set; }
@@ -21,7 +20,7 @@ public class Quotation
 
     public QuotationStatus Status { get; set; } = QuotationStatus.Submitted;
 
-    // Push to OfficerService
+    
     public CallbackStatus OfficerSyncStatus { get; set; } = CallbackStatus.NotSent;
     public int OfficerSyncAttempts { get; set; }
     public string? LastSyncError { get; set; }

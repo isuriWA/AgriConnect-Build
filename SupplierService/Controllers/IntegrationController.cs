@@ -19,8 +19,7 @@ public class IntegrationController : ControllerBase
         _orders = orders;
     }
 
-    ///Farmer pushes a new supply request
-    [HttpPost("supply-requests")]
+        [HttpPost("supply-requests")]
     [AllowAnonymous]
     [ServiceKeyAuth]
     public async Task<ActionResult<SupplyRequestResponseDto>> ReceiveSupplyRequest(ReceiveSupplyRequestDto dto)
@@ -29,8 +28,7 @@ public class IntegrationController : ControllerBase
         return created ? StatusCode(StatusCodes.Status201Created, request) : Ok(request);
     }
 
-    ///Farmer pushes a confirmed order
-    [HttpPost("orders")]
+        [HttpPost("orders")]
     [AllowAnonymous]
     [ServiceKeyAuth]
     public async Task<ActionResult<OrderResponseDto>> ReceiveOrder(ReceiveOrderDto dto)
@@ -39,8 +37,7 @@ public class IntegrationController : ControllerBase
         return created ? StatusCode(StatusCodes.Status201Created, order) : Ok(order);
     }
 
-    ///Farmer cancels an order
-    [HttpPost("orders/{sourceOrderId:int}/cancel")]
+        [HttpPost("orders/{sourceOrderId:int}/cancel")]
     [AllowAnonymous]
     [ServiceKeyAuth]
     public async Task<ActionResult<OrderResponseDto>> CancelOrder(int sourceOrderId, CancelFromFarmerDto dto)

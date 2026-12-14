@@ -11,6 +11,5 @@ public interface IOrderService
     Task<OrderResponseDto> CancelAsync(int supplierId, int id, CancelOrderDto dto);
     Task<OrderResponseDto> ResendAsync(int supplierId, int id);
 
-    /// <summary>Farmer cancelled the order: restock and mark cancelled without calling the farmer back.</summary>
-    Task<OrderResponseDto> CancelFromFarmerAsync(int sourceOrderId, string? reason);
+        Task<OrderResponseDto> CancelFromFarmerAsync(int sourceOrderId, string? reason);
 }

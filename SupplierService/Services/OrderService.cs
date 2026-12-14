@@ -88,8 +88,7 @@ public class OrderService : IOrderService
         return order.ToDto();
     }
 
-    /// <summary>Marks the order cancelled and puts the reserved stock back.</summary>
-    private async Task CancelCoreAsync(SupplierOrder order, string? reason)
+        private async Task CancelCoreAsync(SupplierOrder order, string? reason)
     {
         if (order.Status == DeliveryStatus.Delivered)
             throw new ConflictException("A delivered order cannot be cancelled.");

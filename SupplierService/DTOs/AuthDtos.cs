@@ -19,8 +19,7 @@ public class RegisterSupplierDto
     [Required, StringLength(300)]
     public string Address { get; set; } = string.Empty;
 
-    /// <summary>Districts the supplier delivers to, e.g. ["Gampaha","Colombo"]. Supply requests from these districts are visible to the supplier.</summary>
-    [Required, MinLength(1)]
+        [Required, MinLength(1)]
     public List<string> Districts { get; set; } = new();
 
     [Required, StringLength(72, MinimumLength = 8)]
@@ -53,5 +52,4 @@ public class ChangePasswordDto
     public string ConfirmNewPassword { get; set; } = string.Empty;
 }
 
-/// <summary>Returned by register and login. Send the token as "Authorization: Bearer {token}".</summary>
 public record AuthResponseDto(string Token, DateTime ExpiresAt, SupplierResponseDto Supplier);

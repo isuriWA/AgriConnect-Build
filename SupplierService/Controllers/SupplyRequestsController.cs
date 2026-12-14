@@ -22,8 +22,7 @@ public class SupplyRequestsController : ControllerBase
         _integration = integration;
     }
 
-    /// <summary>FarmerService: a new supply request (Farmer's own payload format). Safe to send twice.</summary>
-    [HttpPost("incoming")]
+        [HttpPost("incoming")]
     [AllowAnonymous]
     [ServiceKeyAuth]
     public async Task<ActionResult<SupplyRequestResponseDto>> Incoming(FarmerNewRequestDto dto)
@@ -43,8 +42,7 @@ public class SupplyRequestsController : ControllerBase
         return created ? StatusCode(StatusCodes.Status201Created, request) : Ok(request);
     }
 
-    /// <summary>Farmer supply requests in the districts this supplier serves.</summary>
-    [HttpGet]
+        [HttpGet]
     public async Task<ActionResult<IReadOnlyList<SupplyRequestResponseDto>>> List(
         [FromQuery] SupplyRequestStatus? status, [FromQuery] bool onlyUnquoted = false)
         => Ok(await _requests.ListAsync(User.GetSupplierId(), status, onlyUnquoted));

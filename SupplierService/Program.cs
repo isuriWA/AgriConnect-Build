@@ -13,7 +13,7 @@ using SupplierService.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------- Options ----------
+
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<OfficerServiceOptions>(builder.Configuration.GetSection("ExternalServices:OfficerService"));
 builder.Services.Configure<FarmerServiceOptions>(builder.Configuration.GetSection("ExternalServices:FarmerService"));
@@ -24,7 +24,7 @@ if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
 if (string.IsNullOrWhiteSpace(jwt.Issuer) || string.IsNullOrWhiteSpace(jwt.Audience) || jwt.ExpiryMinutes <= 0)
     throw new InvalidOperationException("Jwt:Issuer, Jwt:Audience and Jwt:ExpiryMinutes must be configured.");
 
-// ---------- Services ----------
+
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
@@ -70,7 +70,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.AllowAnyOrigin().AllowAn
 
 var app = builder.Build();
 
-// ---------- Exception -> HTTP status mapping ----------
+
 app.Use(async (context, next) =>
 {
     try

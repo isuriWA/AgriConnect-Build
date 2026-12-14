@@ -3,7 +3,6 @@ using SupplierService.Entities;
 
 namespace SupplierService.Services;
 
-/// <summary>Single place that changes stock so every change leaves a StockMovement row.</summary>
 internal static class StockHelper
 {
     public static void Apply(SupplierDbContext db, InventoryItem item, decimal change,

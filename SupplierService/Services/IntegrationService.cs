@@ -75,9 +75,9 @@ public class IntegrationService : IIntegrationService
             ExpectedDeliveryDate = quotation.EstimatedDeliveryDate
         };
         _db.Orders.Add(order);
-        await _db.SaveChangesAsync();   // gives the order an Id for the stock movement
+        await _db.SaveChangesAsync();   
 
-        // Stock is deducted on order confirmation (returned if the order is cancelled).
+        
         if (quotation.InventoryItemId.HasValue)
         {
             var item = await _db.InventoryItems.FindAsync(quotation.InventoryItemId.Value)
@@ -89,7 +89,7 @@ public class IntegrationService : IIntegrationService
         quotation.Status = QuotationStatus.Ordered;
         request.Status = SupplyRequestStatus.Closed;
 
-        // Other suppliers' quotes for this request lose out.
+        
         var others = await _db.Quotations
             .Where(q => q.SupplyRequestId == request.Id && q.Id != quotation.Id && q.Status == QuotationStatus.Submitted)
             .ToListAsync();

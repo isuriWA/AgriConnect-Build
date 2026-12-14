@@ -14,19 +14,16 @@ public class AuthController : ControllerBase
 
     public AuthController(IAuthService auth) => _auth = auth;
 
-    ///Register a new supplier account
-    [HttpPost("register")]
+        [HttpPost("register")]
     [AllowAnonymous]
     public async Task<ActionResult<AuthResponseDto>> Register(RegisterSupplierDto dto)
         => StatusCode(StatusCodes.Status201Created, await _auth.RegisterAsync(dto));
 
-    ///Log in
-    [HttpPost("login")]
+        [HttpPost("login")]
     [AllowAnonymous]
     public async Task<ActionResult<AuthResponseDto>> Login(LoginDto dto) => Ok(await _auth.LoginAsync(dto));
 
-    ///Change supplier's password
-    [HttpPost("change-password")]
+        [HttpPost("change-password")]
     [Authorize(Roles = "Supplier")]
     public async Task<IActionResult> ChangePassword(ChangePasswordDto dto)
     {

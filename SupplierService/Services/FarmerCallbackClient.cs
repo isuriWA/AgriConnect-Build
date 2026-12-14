@@ -24,8 +24,8 @@ public class FarmerCallbackClient : IFarmerCallbackClient
         if (string.IsNullOrWhiteSpace(_options.BaseUrl))
             return new CallbackResult(false, null, "ExternalServices:FarmerService:BaseUrl is not configured.");
 
-        // FarmerService only accepts InTransit (1) and Delivered (2) here. Processing keeps the farmer's
-        // order at Confirmed, and a supplier-side cancellation has no matching Farmer endpoint, so neither is sent.
+        
+        
         int? farmerStatus = payload.Status switch
         {
             "Dispatched" => 1,

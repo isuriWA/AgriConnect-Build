@@ -8,8 +8,7 @@ public class CreateQuotationDto
     [Required]
     public int SupplyRequestId { get; set; }
 
-    /// <summary>Optional: the stock item this quote is served from. Stock must cover the quantity offered.</summary>
-    public int? InventoryItemId { get; set; }
+        public int? InventoryItemId { get; set; }
 
     [Range(0.01, 100000000)]
     public decimal UnitPrice { get; set; }

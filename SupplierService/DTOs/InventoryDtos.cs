@@ -46,8 +46,7 @@ public class UpdateInventoryItemDto
 
 public class StockAdjustmentDto
 {
-    /// <summary>Positive to add stock (restock), negative to remove (damage/loss/correction).</summary>
-    [Required]
+        [Required]
     public decimal? QuantityChange { get; set; }
 
     [StringLength(500)]

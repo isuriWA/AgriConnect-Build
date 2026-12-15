@@ -26,6 +26,10 @@ public class RemoteTransaction
     public DateTime CreatedAt { get; set; }
 }
 
+public record RemoteFarmerActivity(
+    int Id, string Type, string Reference, string FarmerName, string Region,
+    string Status, DateTime CreatedAt);
+
 public class RemoteSummary
 {
     public Dictionary<string, decimal> Metrics { get; set; } = new();

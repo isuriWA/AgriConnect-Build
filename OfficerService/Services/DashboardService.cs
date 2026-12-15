@@ -9,10 +9,12 @@ namespace OfficerService.Services;
 public class DashboardService : IDashboardService
 {
     private readonly OfficerDbContext _db;
+    private readonly IFarmerActivityClient _farmerActivities;
 
-    public DashboardService(OfficerDbContext db)
+    public DashboardService(OfficerDbContext db, IFarmerActivityClient farmerActivities)
     {
         _db = db;
+        _farmerActivities = farmerActivities;
     }
 
     public async Task<DashboardResponseDto> GetOfficerDashboardAsync(int officerId)
@@ -22,10 +24,10 @@ public class DashboardService : IDashboardService
 
         var now = DateTime.UtcNow;
 
-        
-        var mine = _db.VerificationRequests.AsNoTracking().Where(v => v.AssignedOfficerId == officerId);
+        var visible = _db.VerificationRequests.AsNoTracking()
+            .Where(v => v.AssignedOfficerId == officerId || v.AssignedOfficerId == null);
 
-        var statusCounts = await mine
+        var statusCounts = await visible
             .GroupBy(v => v.Status)
             .Select(g => new { Status = g.Key, Count = g.Count() })
             .ToListAsync();
@@ -37,14 +39,14 @@ public class DashboardService : IDashboardService
         var approved = CountOf(VerificationStatus.Approved);
         var rejected = CountOf(VerificationStatus.Rejected);
 
-        var overdue = await mine.CountAsync(v =>
+        var overdue = await visible.CountAsync(v =>
             (v.Status == VerificationStatus.Pending || v.Status == VerificationStatus.UnderReview)
             && v.DueDate < now);
 
         var unassignedInRegion = await _db.VerificationRequests.CountAsync(v =>
             v.AssignedOfficerId == null && v.Region == officer.Region);
 
-        var decidedTimes = await mine
+        var decidedTimes = await visible
             .Where(v => v.DecidedAt != null)
             .Select(v => new { v.SubmittedAt, v.DecidedAt })
             .ToListAsync();
@@ -62,8 +64,9 @@ public class DashboardService : IDashboardService
             pending, underReview, approved, rejected, overdue, unassignedInRegion,
             approvalRate, averageHours);
 
-        var attention = await mine
-            .Where(v => v.Status == VerificationStatus.Pending || v.Status == VerificationStatus.UnderReview)
+        var attention = await visible
+            .Where(v =>
+                v.Status == VerificationStatus.Pending || v.Status == VerificationStatus.UnderReview)
             .OrderBy(v => v.DueDate)
             .Take(5)
             .Select(v => new
@@ -118,11 +121,12 @@ public class DashboardService : IDashboardService
         var recs = _db.Recommendations.AsNoTracking().Where(r => r.OfficerId == officerId);
         var recTotal = await recs.CountAsync();
         var recHigh = await recs.CountAsync(r => r.Priority == RecommendationPriority.High);
+        var recentFarmerActivity = await _farmerActivities.GetRecentAsync(10);
 
         return new DashboardResponseDto(
             officer.Id, officer.FullName, officer.Region,
             verificationStats, complianceStats, new RecommendationStatsDto(recTotal, recHigh),
-            needsAttention, reviewsDue);
+            needsAttention, reviewsDue, recentFarmerActivity);
     }
 
     public async Task<PlatformSummaryDto> GetPlatformSummaryAsync()

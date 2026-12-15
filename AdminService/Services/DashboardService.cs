@@ -11,17 +11,20 @@ public class DashboardService : IDashboardService
     private readonly IMonitoringService _monitoring;
     private readonly IUserManagementService _users;
     private readonly IAuditService _audit;
+    private readonly IPlatformClient _client;
 
     public DashboardService(
         AdminDbContext db,
         IMonitoringService monitoring,
         IUserManagementService users,
-        IAuditService audit)
+        IAuditService audit,
+        IPlatformClient client)
     {
         _db = db;
         _monitoring = monitoring;
         _users = users;
         _audit = audit;
+        _client = client;
     }
 
     public async Task<AdminDashboardDto> GetAsync()
@@ -30,6 +33,7 @@ public class DashboardService : IDashboardService
         var users = await _users.CountsAsync();
         var activeAdmins = await _db.Admins.CountAsync(a => a.IsActive);
         var recentActivity = await _audit.ListAsync(null, null, null, null, 10);
+        var farmerActivities = await _client.GetFarmerActivitiesAsync(10);
 
         var week = await _monitoring.TransactionsAsync(
             null, null, null, null, DateTime.UtcNow.AddDays(-7), DateTime.UtcNow, null, 500);
@@ -40,6 +44,7 @@ public class DashboardService : IDashboardService
             week.Transactions.Count,
             week.Total,
             activeAdmins,
-            recentActivity);
+            recentActivity,
+            farmerActivities.Success ? farmerActivities.Data ?? [] : []);
     }
 }

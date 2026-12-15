@@ -61,7 +61,7 @@ builder.Services.AddScoped<IMonitoringService>(sp => sp.GetRequiredService<Monit
 builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 
-builder.Services.AddHttpClient<IPlatformClient, PlatformClient>(c => c.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddHttpClient<IPlatformClient, PlatformClient>(c => c.Timeout = TimeSpan.FromSeconds(30));
 
 builder.Services.AddOpenApi();
 

@@ -6,4 +6,5 @@ public record AdminDashboardDto(
     int TransactionsLast7Days,
     int TotalTransactions,
     int ActiveAdmins,
-    IReadOnlyList<AuditLogResponseDto> RecentActivity);
+    IReadOnlyList<AuditLogResponseDto> RecentActivity,
+    IReadOnlyList<RemoteFarmerActivity> RecentFarmerActivity);

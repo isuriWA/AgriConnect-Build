@@ -62,6 +62,8 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 builder.Services.AddHttpClient<IFarmerCallbackClient, FarmerCallbackClient>(client =>
     client.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddHttpClient<IFarmerActivityClient, FarmerActivityClient>(client =>
+    client.Timeout = TimeSpan.FromSeconds(10));
 
 //OpenAPI + CORS 
 builder.Services.AddOpenApi();

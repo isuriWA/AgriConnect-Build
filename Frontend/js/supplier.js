@@ -16,7 +16,8 @@ async function dashboard(view) {
       ${stat("Delivered revenue", fmt.money(d.deliveredRevenue))}${stat("Stock value", fmt.money(d.stockValue), `${d.activeInventoryItems} items`)}${stat("Low stock items", d.lowStockItems)}</div>` +
     (d.failedOfficerSyncs || d.failedFarmerSyncs ? `<div class="alert warn">${d.failedOfficerSyncs} quotation(s) not delivered to the officer and ${d.failedFarmerSyncs} delivery update(s) not delivered to the farmer. Use the Resend buttons.</div>` : "") +
     `<div class="grid-2"><section class="card"><h2>Recent orders</h2>${d.recentOrders.length ? dataTable(["Item", "Farmer", "Total", "Status"], d.recentOrders.map((o) => [esc(o.itemName), esc(o.farmerName), fmt.money(o.totalPrice), badge(o.status)])) : empty("No orders yet.")}</section>
-    <section class="card"><h2>Low stock</h2>${d.lowStock.length ? dataTable(["Item", "In stock", "Reorder at"], d.lowStock.map((i) => [esc(i.name), `${fmt.num(i.quantityInStock)} ${esc(i.unit)}`, fmt.num(i.reorderLevel)])) : empty("Stock levels are fine.")}</section></div>`;
+    <section class="card"><h2>Low stock</h2>${d.lowStock.length ? dataTable(["Item", "In stock", "Reorder at"], d.lowStock.map((i) => [esc(i.name), `${fmt.num(i.quantityInStock)} ${esc(i.unit)}`, fmt.num(i.reorderLevel)])) : empty("Stock levels are fine.")}</section></div>` +
+    `<section class="card"><h2>Crop listings in my districts</h2>${d.cropListings.length ? dataTable(["Crop", "Farmer", "Quantity", "Price", "District", "Available until"], d.cropListings.map((l) => [esc(l.variety ? `${l.cropName} (${l.variety})` : l.cropName), esc(l.farmerName), `${fmt.num(l.quantity)} ${esc(l.unit)}`, fmt.money(l.pricePerUnit), esc(l.region), fmt.date(l.availableUntil)])) : empty("No active crop listings in your districts.")}</section>`;
 }
 
 function requests(view) {

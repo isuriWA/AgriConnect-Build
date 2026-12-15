@@ -22,6 +22,15 @@ public record ComplianceStatsDto(
 
 public record RecommendationStatsDto(int Total, int HighPriority);
 
+public record FarmerActivityDto(
+    int Id,
+    string Type,
+    string Reference,
+    string FarmerName,
+    string Region,
+    string Status,
+    DateTime CreatedAt);
+
 public record VerificationSummaryDto(
     int Id,
     string ReferenceNumber,
@@ -50,7 +59,8 @@ public record DashboardResponseDto(
     ComplianceStatsDto Compliance,
     RecommendationStatsDto Recommendations,
     IReadOnlyList<VerificationSummaryDto> NeedsAttention,
-    IReadOnlyList<ComplianceDueDto> ReviewsDue);
+    IReadOnlyList<ComplianceDueDto> ReviewsDue,
+    IReadOnlyList<FarmerActivityDto> RecentFarmerActivity);
 
 ///Numbers for the admin dashboard screen
 public record PlatformSummaryDto(

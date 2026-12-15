@@ -41,6 +41,11 @@ public class PlatformClient : IPlatformClient
         return SendAsync<List<RemoteTransaction>>(service, HttpMethod.Get, o => o.TransactionsPath + suffix, null, ct);
     }
 
+    public Task<RemoteResult<List<RemoteFarmerActivity>>> GetFarmerActivitiesAsync(
+        int limit, CancellationToken ct = default)
+        => SendAsync<List<RemoteFarmerActivity>>(PlatformService.Farmer, HttpMethod.Get,
+            o => $"{o.ActivitiesPath}?limit={limit}", null, ct);
+
     public async Task<RemoteResult<bool>> SetUserStatusAsync(
         PlatformService service, int userId, bool isActive, string? reason, CancellationToken ct = default)
     {

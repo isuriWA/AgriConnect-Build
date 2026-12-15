@@ -20,7 +20,8 @@ async function dashboard(view) {
       ${stat("Approved / Rejected", `${v.approved} / ${v.rejected}`, v.approvalRatePercent != null ? `${fmt.num(v.approvalRatePercent)}% approval rate` : "")}
       ${stat("Compliance reviews due", c.reviewsDue, `${c.nonCompliant} non-compliant`)}${stat("Recommendations", d.recommendations.total, `${d.recommendations.highPriority} high priority`)}</div>
     <div class="grid-2"><section class="card"><h2>Needs attention</h2>${d.needsAttention.length ? dataTable(["Reference", "Item", "Farmer", "Due", ""], d.needsAttention.map((x) => [esc(x.referenceNumber), esc(x.itemName), esc(x.farmerName), fmt.date(x.dueDate) + (x.isOverdue ? " " + badge("Overdue", "bad") : ""), `<a href="#/verifications/${x.id}">Open</a>`])) : empty("Nothing waiting.")}</section>
-    <section class="card"><h2>Compliance reviews due</h2>${d.reviewsDue.length ? dataTable(["Subject", "Standard", "Status", "Review by"], d.reviewsDue.map((x) => [esc(`${x.subjectType}: ${x.subjectName}`), esc(x.standard), badge(x.status), fmt.date(x.nextReviewDate)])) : empty("No reviews due.")}</section></div>`;
+    <section class="card"><h2>Compliance reviews due</h2>${d.reviewsDue.length ? dataTable(["Subject", "Standard", "Status", "Review by"], d.reviewsDue.map((x) => [esc(`${x.subjectType}: ${x.subjectName}`), esc(x.standard), badge(x.status), fmt.date(x.nextReviewDate)])) : empty("No reviews due.")}</section></div>
+    <section class="card"><h2>Recent farmer activity</h2>${d.recentFarmerActivity.length ? dataTable(["When", "Farmer", "Activity", "Reference", "District", "Status"], d.recentFarmerActivity.map((x) => [fmt.dt(x.createdAt), esc(x.farmerName), badge(fmt.words(x.type)), esc(x.reference), esc(x.region), badge(x.status)])) : empty("No farmer activity yet.")}</section>`;
 }
 
 function verifications(view) {

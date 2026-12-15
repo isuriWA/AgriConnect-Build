@@ -1,8 +1,8 @@
 using AdminService.DTOs;
+using AdminService.Extensions;
 using AdminService.IServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace AdminService.Controllers;
 
@@ -21,10 +21,10 @@ public class AdminsController : ControllerBase
     ///Create another administrator account
     [HttpPost]
     public async Task<ActionResult<AdminResponseDto>> Create(CreateAdminDto dto)
-        => StatusCode(StatusCodes.Status201Created, await _admins.CreateAsync(int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value), User.Identity!.Name!, dto));
+        => StatusCode(StatusCodes.Status201Created, await _admins.CreateAsync(User.GetAdminId(), User.GetAdminName(), dto));
 
     ///Activate or deactivate an admin account
     [HttpPut("{id:int}/status")]
     public async Task<ActionResult<AdminResponseDto>> SetStatus(int id, SetStatusDto dto)
-        => Ok(await _admins.SetStatusAsync(int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value), User.Identity!.Name!, id, dto.IsActive!.Value));
+        => Ok(await _admins.SetStatusAsync(User.GetAdminId(), User.GetAdminName(), id, dto.IsActive!.Value));
 }

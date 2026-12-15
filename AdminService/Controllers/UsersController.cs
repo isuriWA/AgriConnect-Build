@@ -1,9 +1,9 @@
 using AdminService.DTOs;
 using AdminService.Entities;
+using AdminService.Extensions;
 using AdminService.IServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace AdminService.Controllers;
 
@@ -30,7 +30,7 @@ public class UsersController : ControllerBase
     [HttpPut("{service}/{id:int}/status")]
     public async Task<ActionResult<UserStatusResultDto>> SetStatus(PlatformService service, int id, SetStatusDto dto)
         => Ok(await _users.SetStatusAsync(
-            int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value),
-            User.Identity?.Name ?? string.Empty,
+            User.GetAdminId(),
+            User.GetAdminName(),
             service, id, dto));
 }
